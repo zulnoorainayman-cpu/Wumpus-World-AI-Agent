@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wumpus World AI Agent - Fantasy Cave</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <h1>⚔ WUMPUS WORLD AI AGENT ⚔</h1>
+    <p>EXPLORE • REASON • SURVIVE</p>
+</header>
+
+<main class="layout">
+
+    <section class="board-panel">
+        <div class="board-heading">
+            <h2>THE ENCHANTED CAVE</h2>
+            <span>CLASSIC 4 × 4 WORLD</span>
+        </div>
+
+        <div id="board" class="board"></div>
+
+        <div class="legend">
+            <span>🤖 Agent</span>
+            <span>🧰 Gold</span>
+            <span>🕳 Pit</span>
+            <span>👹 Wumpus</span>
+            <span>✓ Safe</span>
+            <span>? Unknown</span>
+            <span>⚠ Possible hazard</span>
+        </div>
+    </section>
+
+    <section class="side-panel">
+
+        <div class="panel">
+            <h3>SCENARIO</h3>
+            <select id="scenario">
+                {% for item in scenarios %}
+                <option value="{{ item }}">{{ item }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="panel">
+            <h3>CONTROL CENTER</h3>
+            <div class="button-grid">
+                <button class="purple" id="revealBtn">REVEAL CAVE</button>
+                <button class="blue" id="nextBtn">NEXT MOVE</button>
+                <button class="green" id="autoBtn">AUTO PLAY</button>
+                <button class="purple" id="pauseBtn">PAUSE</button>
+                <button class="red" id="resetBtn">RESET</button>
+            </div>
+        </div>
+
+        <div class="two-panels">
+            <div class="panel">
+                <h3>SENSORS</h3>
+                <p id="breeze">Breeze: —</p>
+                <p id="stench">Stench: —</p>
+                <p id="glitter">Glitter: —</p>
+                <p id="bump">Bump: —</p>
+            </div>
+
+            <div class="panel">
+                <h3>GAME STATISTICS</h3>
+                <p>Score: <strong id="score">0</strong></p>
+                <p>Moves: <strong id="moves">0</strong></p>
+                <p>Gold: <strong id="goldStatus">No</strong></p>
+                <p>Status: <strong id="status">Exploring</strong></p>
+            </div>
+        </div>
+
+        <div class="panel reasoning">
+            <h3>AI REASONING</h3>
+            <p id="reason">The agent is ready to explore the cave.</p>
+        </div>
+
+        <div class="panel history-panel">
+            <h3>MOVEMENT HISTORY</h3>
+            <div id="history" class="history"></div>
+        </div>
+
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
